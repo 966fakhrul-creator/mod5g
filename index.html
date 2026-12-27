@@ -79,7 +79,7 @@ td,th{text-align:left;padding:9px 6px 9px 0;border-top:1px solid var(--line);ver
 
 <section>
   <h2>2. Tukar dalam telefon</h2>
-  <p class="mute">Chrome tidak dibenarkan menukar mod rangkaian sendiri. Pilihan terakhir perlu ditekan oleh anda dalam menu telefon.</p>
+  <p class="mute">Chrome tidak dibenarkan menukar mod rangkaian. Untuk tukar terus, guna APK. Untuk cara manual, ikut langkah ini.</p>
   <div id="codeBox">
     <div class="code" id="code"></div>
     <div class="row"><a class="btn main" id="dial">Buka dialer</a><button id="copy">Salin kod</button></div>
@@ -90,9 +90,9 @@ td,th{text-align:left;padding:9px 6px 9px 0;border-top:1px solid var(--line);ver
 
 <section id="apk">
   <h2>APK Android</h2>
-  <p>Buka menu 5G dengan satu butang, dan lihat sama ada telefon guna SA, NSA atau 4G.</p>
+  <p>Tukar SA, NSA atau automatik terus dari app dengan pengesahan Ya/Tidak. Perlukan Android 12 ke atas dan app Shizuku, yang disediakan sekali sahaja.</p>
   <a class="btn main" href="./Mod5G.apk" download>Muat turun APK</a>
-  <p class="mute" style="margin:12px 0 0">Android 8 ke atas. Status SA/NSA perlukan Android 11. App ini bukan dari Play Store, jadi Android akan minta kebenaran pemasangan.</p>
+  <p class="mute" style="margin:12px 0 0">Telefon Android 8 hingga 11 boleh guna cara manual dalam APK. App ini bukan dari Play Store, jadi Android akan minta kebenaran pemasangan.</p>
 </section>
 
 <section>
@@ -149,7 +149,7 @@ function guide(){
   const common=['Pilih <b>Phone information</b>, kemudian SIM yang digunakan.',pick[mode],'Hidupkan Airplane mode 10 saat, matikan, kemudian buat ujian di bawah.'];
   if(b==='iphone')return{code:null,steps:['Buka <b>Settings</b>, <b>Mobile Data</b> (atau Mobile Service), kemudian <b>Voice & Data</b>.','Pilih <b>5G On</b>.',mode==='sa'?'Hidupkan <b>5G Standalone</b>. Jika tiada, model, iOS atau telco belum menyokongnya.':'Matikan <b>5G Standalone</b> jika pilihan itu ada.']};
   if(b==='xiaomi'&&mode==='nsa')return{code:MI,steps:[retype,'Kod ini memaparkan atau menyembunyikan pilihan mod 5G pada sesetengah model.','Buka <b>SIM cards & mobile networks</b>, <b>Advanced settings</b>, <b>Select 5G network mode</b>.','Pilih <b>NSA</b>. Jika menu ini tiada, guna 5G automatik.','Hidupkan Airplane mode 10 saat, matikan, kemudian buat ujian di bawah.']};
-  if(b==='samsung'||b==='s25u')return{code:MENU,steps:['Paling mudah: pasang <b>APK Mod 5G</b> di bawah dan tekan <b>Buka menu 5G</b>.','Tanpa APK: dialer Samsung selalunya menyekat kod ini. Pasang <b>Phone by Google</b> dan taip kod di sana.',retype+' Jika masih gagal, cuba buka Phone info melalui NetMonster.',...common]};
+  if(b==='samsung'||b==='s25u')return{code:MENU,steps:['Paling mudah: guna <b>APK Mod 5G</b> di bawah. Tekan mod, pilih <b>Ya</b>, dan ia terus bertukar.','Tanpa APK: dialer Samsung selalunya menyekat kod ini. Pasang <b>Phone by Google</b> dan taip kod di sana.',retype+' Jika masih gagal, cuba buka Phone info melalui NetMonster.',...common]};
   if(b==='oppo'&&mode==='nsa')return{code:MENU,steps:['Cari <b>5G network mode</b> dalam Settings. Jika ada pilihan <b>NSA</b>, pilih dan terus ke ujian.','Jika tiada, buka dialer dengan kod di atas. '+retype,...common]};
   return{code:MENU,steps:[retype,...common]};
 }
