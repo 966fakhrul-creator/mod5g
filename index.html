@@ -63,6 +63,7 @@ td,th{text-align:left;padding:9px 6px 9px 0;border-top:1px solid var(--line);ver
   <div class="modes">
     <button data-mode="sa">5G SA<small>5G sahaja (NR only)</small></button>
     <button data-mode="nsa">5G NSA<small>5G bersama 4G</small></button>
+    <button data-mode="auto" style="grid-column:1/-1">5G automatik<small>Tetapan asal telefon (5G preferred)</small></button>
   </div>
   <p class="mute" id="modeInfo"></p>
   <label for="brand">Jenama telefon</label>
@@ -105,11 +106,6 @@ td,th{text-align:left;padding:9px 6px 9px 0;border-top:1px solid var(--line);ver
 </section>
 
 <section>
-  <h2>Kembali ke mod asal</h2>
-  <p>Jika tiada signal atau panggilan gagal, buka semula menu yang sama dan pilih mod automatik yang ada 5G/NR, LTE, WCDMA dan GSM. Kemudian hidupkan dan matikan Airplane mode.</p>
-</section>
-
-<section>
   <h2>SA di Malaysia</h2>
   <table>
     <tr><th>Telco</th><th>5G SA</th></tr>
@@ -141,7 +137,16 @@ const MENU='*#*#4636#*#*', MI='*#*#726633#*#*';
 const retype='Jika menu tidak keluar, padam <b>*</b> terakhir dan taip semula. Tidak perlu tekan butang panggil.';
 const pick={sa:'Pada <b>Set preferred network type</b>, pilih <b>NR only</b>.',nsa:'Pada <b>Set preferred network type</b>, pilih <b>NR/LTE</b>, atau pilihan yang ada NR dan LTE.'};
 function guide(){
-  const b=$('brand').value, common=['Pilih <b>Phone information</b>, kemudian SIM yang digunakan.',pick[mode],'Hidupkan Airplane mode 10 saat, matikan, kemudian buat ujian di bawah.'];
+  const b=$('brand').value, samsung=b==='samsung'||b==='s25u';
+  if(mode==='auto'){
+    if(b==='iphone')return{code:null,steps:['Buka <b>Settings</b>, <b>Mobile Data</b> (atau Mobile Service), kemudian <b>Voice & Data</b>.','Pilih <b>5G Auto</b>.']};
+    return{code:null,steps:[
+      samsung?'Buka <b>Settings</b>, <b>Connections</b>, <b>Mobile networks</b>.':'Buka <b>Settings</b>, <b>Mobile network</b> atau <b>SIM</b>, kemudian pilih SIM anda.',
+      samsung?'Tekan <b>Network mode</b>, kemudian pilih <b>5G/LTE/3G/2G (auto connect)</b>.':'Tekan <b>Preferred network type</b>, kemudian pilih <b>5G</b> atau pilihan 5G automatik.',
+      'Jika ia sudah dipilih, pilih <b>LTE</b> dahulu, kemudian pilih semula 5G.',
+      'Hidupkan Airplane mode 10 saat, kemudian matikan.','Buat satu panggilan biasa untuk pastikan semuanya pulih.']};
+  }
+  const common=['Pilih <b>Phone information</b>, kemudian SIM yang digunakan.',pick[mode],'Hidupkan Airplane mode 10 saat, matikan, kemudian buat ujian di bawah.'];
   if(b==='iphone')return{code:null,steps:['Buka <b>Settings</b>, <b>Mobile Data</b> (atau Mobile Service), kemudian <b>Voice & Data</b>.','Pilih <b>5G On</b>.',mode==='sa'?'Hidupkan <b>5G Standalone</b>. Jika tiada, model, iOS atau telco belum menyokongnya.':'Matikan <b>5G Standalone</b> jika pilihan itu ada.']};
   if(b==='xiaomi'&&mode==='nsa')return{code:MI,steps:[retype,'Kod ini memaparkan atau menyembunyikan pilihan mod 5G pada sesetengah model.','Buka <b>SIM cards & mobile networks</b>, <b>Advanced settings</b>, <b>Select 5G network mode</b>.','Pilih <b>NSA</b>. Jika menu ini tiada, guna 5G automatik.','Hidupkan Airplane mode 10 saat, matikan, kemudian buat ujian di bawah.']};
   if(b==='samsung'||b==='s25u')return{code:MENU,steps:['Paling mudah: pasang <b>APK Mod 5G</b> di bawah dan tekan <b>Buka menu 5G</b>.','Tanpa APK: dialer Samsung selalunya menyekat kod ini. Pasang <b>Phone by Google</b> dan taip kod di sana.',retype+' Jika masih gagal, cuba buka Phone info melalui NetMonster.',...common]};
@@ -150,12 +155,13 @@ function guide(){
 }
 function render(){
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
-  $('modeInfo').textContent=mode==='sa'?'Telefon guna rangkaian 5G sahaja. Perlukan liputan, SIM dan telefon yang menyokong SA.':'NSA perlukan 4G sebagai sokongan. Kebanyakan telefon tiada pilihan NSA sahaja, jadi NR/LTE mungkin memilih SA juga jika ada.';
+  $('modeInfo').textContent=mode==='auto'?'Telefon utamakan 5G dan turun ke 4G apabila perlu. Ini mod terbaik untuk kegunaan harian.':mode==='sa'?'Telefon guna rangkaian 5G sahaja. Perlukan liputan, SIM dan telefon yang menyokong SA.':'NSA perlukan 4G sebagai sokongan. Kebanyakan telefon tiada pilihan NSA sahaja, jadi NR/LTE mungkin memilih SA juga jika ada.';
   const g=guide();
   $('codeBox').hidden=!g.code;
   if(g.code){$('code').textContent=g.code;$('dial').href='tel:'+g.code.replaceAll('#','%23')}
   $('steps').innerHTML=g.steps.map(s=>`<li>${s}</li>`).join('');
-  $('warn').innerHTML=mode==='sa'?($('brand').value==='iphone'?'Panggilan bergantung pada sokongan telco. Matikan 5G Standalone jika panggilan bermasalah.':'<b>Amaran:</b> NR only boleh menyebabkan panggilan, SMS dan panggilan kecemasan 999 gagal. Tukar balik ke automatik selepas guna.'):'Selepas restart atau kemas kini, telefon mungkin kembali ke tetapan asal.';
+  $('warn').innerHTML=mode==='sa'?($('brand').value==='iphone'?'Panggilan bergantung pada sokongan telco. Matikan 5G Standalone jika panggilan bermasalah.':'<b>Amaran:</b> NR only boleh menyebabkan panggilan, SMS dan panggilan kecemasan 999 gagal. Selepas guna, pilih 5G automatik di atas.'):'Selepas restart atau kemas kini, telefon mungkin kembali ke tetapan asal.';
+  $('warn').hidden=mode==='auto';
   store.set('mode',mode);store.set('brand',$('brand').value);
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
