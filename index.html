@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mod 5G</title>
+<meta name="description" content="Panduan kunci telefon Android ke 5G SA atau NSA, dengan ujian kelajuan.">
+<meta name="theme-color" content="#0d3b3e">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#12282a;--mute:#53696a;--line:#cfdbd8;--deep:#0d3b3e;--act:#0b6b63;--onact:#fff;--warn:#fff0d6;--warnink:#5f3b00}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1a1b;--card:#132829;--ink:#e6f0ee;--mute:#9db4b2;--line:#29484a;--deep:#0d3b3e;--act:#5fd3bf;--onact:#06231f;--warn:#3a2a0c;--warnink:#ffdfa6}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Roboto,sans-serif}
+header{background:var(--deep);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 20px}
+.in{max-width:620px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+h1{font-size:24px;margin:0}
+header p{margin:6px 0 0;color:#cfe3e0}
+main{max-width:620px;margin:auto;padding:16px 16px 48px;display:grid;gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+h2{font-size:19px;margin:0 0 10px}
+p{margin:0 0 12px}
+.mute{color:var(--mute);font-size:14px}
+button,.btn{font:inherit;font-weight:600;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.main{background:var(--act);color:var(--onact);border-color:var(--act)}
+#install{background:#fff;color:#0d3b3e;border:0}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e39a26;outline-offset:2px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.modes button{flex-direction:column;padding:14px 8px;font-size:20px}
+.modes small{font-weight:400;font-size:13px}
+.modes [aria-pressed=true]{background:var(--act);color:var(--onact);border-color:var(--act)}
+label{display:block;font-weight:600;margin-bottom:6px}
+select{font:inherit;width:100%;min-height:48px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.code{font:700 23px ui-monospace,monospace;text-align:center;padding:14px 4px;margin:16px 0 10px;border:1px dashed var(--mute);border-radius:10px;user-select:all}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ol{padding-left:24px;margin:16px 0}
+li{margin-bottom:9px}
+.warn{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px;margin:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 12px}
+dt{color:var(--mute)}dd{margin:0;text-align:right;font-weight:600}
+.big{font-size:42px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.big span{font-size:17px;font-weight:500}
+.hist{list-style:none;padding:0;margin:14px 0 0}
+.hist li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;margin:0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:9px 6px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+.links{display:grid;gap:10px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#12282a;color:#fff;border:1px solid #53696a;padding:12px 18px;border-radius:10px;width:max-content;max-width:90vw}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="top"><h1>Mod 5G</h1><button id="install" hidden>Pasang app</button></div>
+  <p>Kunci telefon Android ke 5G SA, atau guna 5G NSA.</p>
+</div></header>
+<main>
+<section>
+  <h2>1. Pilih mod</h2>
+  <div class="modes">
+    <button data-mode="sa">5G SA<small>5G sahaja (NR only)</small></button>
+    <button data-mode="nsa">5G NSA<small>5G bersama 4G</small></button>
+  </div>
+  <p class="mute" id="modeInfo"></p>
+  <label for="brand">Jenama telefon</label>
+  <select id="brand">
+    <option value="s25u">Samsung Galaxy S25 Ultra</option>
+    <option value="samsung">Samsung lain</option>
+    <option value="xiaomi">Xiaomi / Redmi / POCO</option>
+    <option value="oppo">OPPO / realme / OnePlus</option>
+    <option value="other">Lain-lain Android</option>
+    <option value="iphone">iPhone</option>
+  </select>
+</section>
+
+<section>
+  <h2>2. Tukar dalam telefon</h2>
+  <p class="mute">Chrome tidak dibenarkan menukar mod rangkaian sendiri. Pilihan terakhir perlu ditekan oleh anda dalam menu telefon.</p>
+  <div id="codeBox">
+    <div class="code" id="code"></div>
+    <div class="row"><a class="btn main" id="dial">Buka dialer</a><button id="copy">Salin kod</button></div>
+  </div>
+  <ol id="steps"></ol>
+  <p class="warn" id="warn"></p>
+</section>
+
+<section id="apk">
+  <h2>APK Android</h2>
+  <p>Buka menu 5G dengan satu butang, dan lihat sama ada telefon guna SA, NSA atau 4G.</p>
+  <a class="btn main" href="./Mod5G.apk" download>Muat turun APK</a>
+  <p class="mute" style="margin:12px 0 0">Android 8 ke atas. Status SA/NSA perlukan Android 11. App ini bukan dari Play Store, jadi Android akan minta kebenaran pemasangan.</p>
+</section>
+
+<section>
+  <h2>3. Uji sambungan</h2>
+  <dl><dt>Status</dt><dd id="online"></dd><dt>Jenis sambungan</dt><dd id="type"></dd></dl>
+  <div class="big"><output id="mbps">–</output> <span>Mbps</span></div>
+  <p class="mute" id="testInfo" role="status">Matikan Wi-Fi dahulu. Satu ujian guna sehingga 25 MB data.</p>
+  <button class="main" id="test">Mula ujian</button>
+  <ul class="hist" id="hist"></ul>
+  <p class="mute" style="margin:12px 0 0">Chrome tidak boleh membezakan SA dan NSA. Untuk pastikan, semak dalam menu Phone information atau app NetMonster.</p>
+</section>
+
+<section>
+  <h2>Kembali ke mod asal</h2>
+  <p>Jika tiada signal atau panggilan gagal, buka semula menu yang sama dan pilih mod automatik yang ada 5G/NR, LTE, WCDMA dan GSM. Kemudian hidupkan dan matikan Airplane mode.</p>
+</section>
+
+<section>
+  <h2>SA di Malaysia</h2>
+  <table>
+    <tr><th>Telco</th><th>5G SA</th></tr>
+    <tr><td>U Mobile</td><td>Sudah dilancarkan</td></tr>
+    <tr><td>Yes 5G</td><td>Sudah dilancarkan</td></tr>
+    <tr><td>Maxis, CelcomDigi, Unifi</td><td>Tiada pelancaran SA disahkan; cuba NSA dahulu</td></tr>
+  </table>
+  <p class="mute" style="margin:10px 0 0">Berdasarkan laporan Ogos 2026. Sahkan dengan telco anda, termasuk sokongan SIM, pelan dan model telefon.</p>
+</section>
+
+<section>
+  <h2>App bantuan</h2>
+  <p class="mute">Guna jika kod tidak membuka menu. Ini app pihak lain, jadi semak penerbit dan kebenaran sebelum pasang.</p>
+  <div class="links">
+    <a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/search?q=netmonster&c=apps">Cari NetMonster di Play Store</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/search?q=phone%20by%20google&c=apps">Cari Phone by Google di Play Store</a>
+  </div>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('mod5g.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('mod5g.'+k,JSON.stringify(v))}catch{}}};
+let mode=store.get('mode','sa');
+$('brand').value=store.get('brand','s25u');
+if(!$('brand').value)$('brand').value='s25u';
+
+const MENU='*#*#4636#*#*', MI='*#*#726633#*#*';
+const retype='Jika menu tidak keluar, padam <b>*</b> terakhir dan taip semula. Tidak perlu tekan butang panggil.';
+const pick={sa:'Pada <b>Set preferred network type</b>, pilih <b>NR only</b>.',nsa:'Pada <b>Set preferred network type</b>, pilih <b>NR/LTE</b>, atau pilihan yang ada NR dan LTE.'};
+function guide(){
+  const b=$('brand').value, common=['Pilih <b>Phone information</b>, kemudian SIM yang digunakan.',pick[mode],'Hidupkan Airplane mode 10 saat, matikan, kemudian buat ujian di bawah.'];
+  if(b==='iphone')return{code:null,steps:['Buka <b>Settings</b>, <b>Mobile Data</b> (atau Mobile Service), kemudian <b>Voice & Data</b>.','Pilih <b>5G On</b>.',mode==='sa'?'Hidupkan <b>5G Standalone</b>. Jika tiada, model, iOS atau telco belum menyokongnya.':'Matikan <b>5G Standalone</b> jika pilihan itu ada.']};
+  if(b==='xiaomi'&&mode==='nsa')return{code:MI,steps:[retype,'Kod ini memaparkan atau menyembunyikan pilihan mod 5G pada sesetengah model.','Buka <b>SIM cards & mobile networks</b>, <b>Advanced settings</b>, <b>Select 5G network mode</b>.','Pilih <b>NSA</b>. Jika menu ini tiada, guna 5G automatik.','Hidupkan Airplane mode 10 saat, matikan, kemudian buat ujian di bawah.']};
+  if(b==='samsung'||b==='s25u')return{code:MENU,steps:['Paling mudah: pasang <b>APK Mod 5G</b> di bawah dan tekan <b>Buka menu 5G</b>.','Tanpa APK: dialer Samsung selalunya menyekat kod ini. Pasang <b>Phone by Google</b> dan taip kod di sana.',retype+' Jika masih gagal, cuba buka Phone info melalui NetMonster.',...common]};
+  if(b==='oppo'&&mode==='nsa')return{code:MENU,steps:['Cari <b>5G network mode</b> dalam Settings. Jika ada pilihan <b>NSA</b>, pilih dan terus ke ujian.','Jika tiada, buka dialer dengan kod di atas. '+retype,...common]};
+  return{code:MENU,steps:[retype,...common]};
+}
+function render(){
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('modeInfo').textContent=mode==='sa'?'Telefon guna rangkaian 5G sahaja. Perlukan liputan, SIM dan telefon yang menyokong SA.':'NSA perlukan 4G sebagai sokongan. Kebanyakan telefon tiada pilihan NSA sahaja, jadi NR/LTE mungkin memilih SA juga jika ada.';
+  const g=guide();
+  $('codeBox').hidden=!g.code;
+  if(g.code){$('code').textContent=g.code;$('dial').href='tel:'+g.code.replaceAll('#','%23')}
+  $('steps').innerHTML=g.steps.map(s=>`<li>${s}</li>`).join('');
+  $('warn').innerHTML=mode==='sa'?($('brand').value==='iphone'?'Panggilan bergantung pada sokongan telco. Matikan 5G Standalone jika panggilan bermasalah.':'<b>Amaran:</b> NR only boleh menyebabkan panggilan, SMS dan panggilan kecemasan 999 gagal. Tukar balik ke automatik selepas guna.'):'Selepas restart atau kemas kini, telefon mungkin kembali ke tetapan asal.';
+  store.set('mode',mode);store.set('brand',$('brand').value);
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
+$('brand').onchange=render;
+
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2500)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);toast('Kod disalin')}catch{toast('Tekan lama pada kod untuk salin')}};
+
+const con=navigator.connection;
+function net(){
+  $('online').textContent=navigator.onLine?'Dalam talian':'Luar talian';
+  $('type').textContent=({cellular:'Data mudah alih',wifi:'Wi-Fi',none:'Tiada'})[con&&con.type]||'Tidak dapat dikesan';
+}
+addEventListener('online',net);addEventListener('offline',net);con&&con.addEventListener&&con.addEventListener('change',net);
+
+function hist(){$('hist').replaceChildren(...store.get('hist',[]).map(h=>{const l=document.createElement('li');[h.t,h.m,h.s+' Mbps'].forEach(x=>{const s=document.createElement('span');s.textContent=x;l.append(s)});return l}))}
+$('test').onclick=async()=>{
+  const btn=$('test'),ac=new AbortController();let n=0,start=0,timer;
+  const wifi=con&&con.type==='wifi';
+  btn.disabled=true;btn.textContent='Sedang menguji…';$('mbps').textContent='0';$('testInfo').textContent='Memuat turun data ujian…';
+  const speed=()=>n*8/Math.max(performance.now()-start,1)/1000;
+  timer=setTimeout(()=>ac.abort(),10000);
+  try{
+    const r=await fetch('https://speed.cloudflare.com/__down?bytes=25000000',{cache:'no-store',signal:ac.signal});
+    if(!r.ok)throw Error('http');
+    start=performance.now();
+    const rd=r.body.getReader();
+    for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;$('mbps').textContent=speed().toFixed(1)}
+  }catch(e){if(e.name!=='AbortError')n=0}
+  clearTimeout(timer);
+  if(n>0){
+    const s=speed().toFixed(1);$('mbps').textContent=s;
+    $('testInfo').textContent=wifi?'Ini kelajuan Wi-Fi. Matikan Wi-Fi untuk uji 5G.':'Ujian selesai. Data digunakan: '+(n/1e6).toFixed(1)+' MB.';
+    store.set('hist',[{t:new Date().toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),m:wifi?'Wi-Fi':'Pilihan '+mode.toUpperCase(),s},...store.get('hist',[])].slice(0,5));hist();
+  }else{$('mbps').textContent='–';$('testInfo').textContent='Ujian gagal. Semak sambungan internet dan cuba lagi.'}
+  btn.disabled=false;btn.textContent='Uji semula';
+};
+
+let ask;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('install').hidden=true};
+addEventListener('appinstalled',()=>{$('install').hidden=true;toast('App sudah dipasang')});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if(/iPhone|iPad/.test(navigator.userAgent))$('apk').hidden=true;
+render();net();hist();
+</script>
+</body>
+</html>
